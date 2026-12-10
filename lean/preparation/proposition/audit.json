@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton and N minus one choices are included. N equal to zero or one has no admissible bipartition.",
+      "clause": "bipartition",
+      "conclusion": "Both the lower bound and an attaining state are required after these same bipartition binders.",
+      "definitions": "A Finset of Fin N labels the retained qubits, its cardinality is k, and Outside is the subtype of labels outside A.",
+      "dependencies": "Fin N, Finset cardinality and the complement subtype suffice to describe the cut in Mathlib.",
+      "hypotheses": "The two cardinality hypotheses require both A and its complement to contain at least one qubit.",
+      "nonvacuity": "For each N at least two, a singleton subset gives an admissible cut and the state space admits a unit basis vector.",
+      "quantifiers": "The outer universal quantifiers cover every natural qubit count and every subset of its N labels.",
+      "scope_and_credit": "Conjecture 2 names an arbitrary bipartition, and § V.E takes the first k labels only up to relabelling.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All phases and zero individual amplitudes are allowed, and a vector of all zero amplitudes fails normalization.",
+      "clause": "pure-state-domain",
+      "conclusion": "The infimum is sought on the unit sphere, and the existential clause uses exactly the same normalization.",
+      "definitions": "Each function from Fin N to Fin 2 indexes one computational basis vector of the N-fold tensor product.",
+      "dependencies": "The pure-state domain uses the finite Pi type over the qubit labels and the usual complex norm.",
+      "hypotheses": "The finite sum of squared amplitude norms equals one, which gives the unit norm in the frozen statement.",
+      "nonvacuity": "Putting amplitude one on the all-zero configuration and zero elsewhere satisfies the required squared-norm sum.",
+      "quantifiers": "At a fixed cut the lower bound ranges over every normalized complex amplitude function.",
+      "scope_and_credit": "Conjecture 2 ranges over pure states of the whole N-qubit system, as represented in § II.B by a rank-one projector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same complement configuration occurs in the row and column terms, including for a single complementary qubit.",
+      "clause": "partial-trace",
+      "conclusion": "The resulting square matrix on A equals the reduction used on both sides of the objective definition.",
+      "definitions": "The join equivalence reconstructs the full configuration, and the conjugated second amplitude gives the bra entry.",
+      "dependencies": "The definition uses the inverse Pi splitting equivalence, a finite sum and complex conjugation from Mathlib.",
+      "hypotheses": "The trace takes place in the complementary factor of the pure state, under the same bipartition and normalization.",
+      "nonvacuity": "For a computational basis state the sum gives the rank-one basis projector on A with trace one.",
+      "quantifiers": "For each pair of computational configurations on A the matrix entry sums over all configurations on the complement.",
+      "scope_and_credit": "The partial-trace convention is stated in § II.A on p. 2 and used for the reduced state in Eq. (85).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to one the tensor reduces to the single Pauli Y with off-diagonal entries minus i and i.",
+      "clause": "time-reversal",
+      "conclusion": "Multiplication on each side by the same Hermitian tensor of Pauli Y matrices yields the displayed time-reversed state.",
+      "definitions": "Each matrix entry of sigmaYTensor is the product of the corresponding Pauli Y entries over the labels in A.",
+      "dependencies": "The target uses the explicit Pauli matrix, finite products and ordinary complex matrix multiplication from Mathlib.",
+      "hypotheses": "On complex entries, Matrix.map star performs the entrywise conjugation indicated by the overline.",
+      "nonvacuity": "The square matrix and its conjugate are both indexed by a nonempty computational basis, so all products are defined.",
+      "quantifiers": "The time-reversal operation is defined on each reduced matrix on the computational configurations of A.",
+      "scope_and_credit": "Equation (9) uses the Pauli Y tensor on the qubits of the matrix being reversed, hence k factors for the reduced state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to one Eq. (84) gives a constant objective of one, including at the balanced cut N equal to two.",
+      "clause": "objective",
+      "conclusion": "Taking the real part therefore preserves the full numerical value of the sum compared in Eq. (85).",
+      "definitions": "The first matrix product gives the purity, and the second gives the overlap of Eq. (10).",
+      "dependencies": "The objective uses the frozen reduced-state and time-reversal definitions and the Mathlib matrix trace.",
+      "hypotheses": "Both matrices are Hermitian for a reduced state. Each trace of a product of two Hermitian matrices is real by trace cyclicity.",
+      "nonvacuity": "Computational basis vectors give examples of normalized inputs where both matrix traces are defined.",
+      "quantifiers": "For each state and cut the two traces are computed using that state’s same reduced matrix.",
+      "scope_and_credit": "Equation (10) defines the overlap and Eq. (85) selects its sum with purity as the quantity to minimize.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When 2k equals N the second branch applies, and for k equal to one it yields the value one of Eq. (84).",
+      "clause": "piecewise-value",
+      "conclusion": "The same branch value is used as the lower bound and as the exact value that a unit vector must attain.",
+      "definitions": "The two real quotients represent the signed powers two to k minus N and two to one minus k.",
+      "dependencies": "Mathlib natural-exponent power and real division express the two values without natural-number subtraction.",
+      "hypotheses": "The test N < 2 * k is the strict branch in Eq. (85), and its complement is 2 * k ≤ N.",
+      "nonvacuity": "The denominators are positive real powers of two at every admissible pair, and both branches have admissible cuts.",
+      "quantifiers": "The proposed value is evaluated at each N and at k equal to the cardinality of the chosen subset A.",
+      "scope_and_credit": "Equation (85) supplies the two branches. Proposition 1 gives an equal lower bound for 2k > N and a smaller one for 2k ≤ N.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality also covers 2k = N with the second branch and k = 1 with the constant value from Eq. (84).",
+      "clause": "universal-lower-bound",
+      "conclusion": "The piecewise value appears on the left of ≤, so the conjectured minimum bounds all objective values from below.",
+      "definitions": "The expressions are the frozen piecewise value and the real purity plus time-reversal overlap on A.",
+      "dependencies": "The first conjunct is a proposition in Mathlib over the frozen objective and minimum functions.",
+      "hypotheses": "The cut is nonempty on both sides and the tested amplitudes have squared norms summing to one.",
+      "nonvacuity": "The unit sphere contains a computational basis vector for each admissible cut, so the universal inequality has actual inputs.",
+      "quantifiers": "For every cut and every normalized amplitude function the first conjunct requires the same scalar inequality.",
+      "scope_and_credit": "This is the lower-bound half of the minimum in Eq. (85). Eq. (28) supplies a general baseline in the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The existential requirement covers 2k = N as well as the strict branch, with k = 1 already covered by Eq. (84).",
+      "clause": "attainment",
+      "conclusion": "Attainment combined with the first conjunct expresses the minimum in Eq. (85) over all unit vectors.",
+      "definitions": "The objective of the witness uses exactly the same reduced state, time reversal and branch value as the lower bound.",
+      "dependencies": "The target uses an existential over the same Mathlib amplitude type and requires both equalities in its body.",
+      "hypotheses": "The witness must satisfy both the squared-norm equality and the exact objective equality under the original cut hypotheses.",
+      "nonvacuity": "The nonempty unit sphere supplies eligible states. Equality at the prescribed value is the additional assertion in this clause.",
+      "quantifiers": "For every admissible fixed cut there exists a normalized global amplitude function. The witness may depend on A.",
+      "scope_and_credit": "Table IV gives examples at selected cuts, while the fixed TrureTuring result proves attainment for every admissible cut.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cd60c23ed40b7993f7bcc202a9ab7161c7dd7a5e78a736431d40f5c28de1e082",
+  "repository": "lean4human/L4H-20261210-025517-19A7-SerranoPurityTimeReversalMinimum",
+  "reviewer_operation": "site-review-NRZsoPnR7VNyPAPuzsW_S5Vp728Rvlw0c1hv8X8ZiG4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 2 and Eq. (85) in § V.E are the source of the fixed-cut statement. The frozen README and Lean target retain both subsystem hypotheses, the full unit-vector domain, and all three matrix operations from § II.A. They use the exact two branches and require both the universal lower bound and attainment for every admissible cut. Eq. (84) establishes the one-qubit identity in the preprint and the fixed TrureTuring result covers the full conjecture.",
+  "source_digest": "d587df5e3392c4c3effc885d688fbb1b592407cffdab721d273ce961bc35c105",
+  "target_id": "proposition"
+}

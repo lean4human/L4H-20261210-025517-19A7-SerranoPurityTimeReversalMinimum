@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every bipartition $A\\mid\\bar A$ of an $N$-qubit system with $1\\le k=|A|<N$",
+      "id": "bipartition",
+      "lean_fragment": "∀ (N : ℕ) (A : Finset (Fin N)), 1 ≤ A.card → A.card < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $|\\psi\\rangle\\in(\\mathbb C^2)^{\\otimes N}$ be a unit vector.",
+      "id": "pure-state-domain",
+      "lean_fragment": "∀ ψ : (Fin N → Fin 2) → ℂ, ∑ w, ‖ψ w‖ ^ 2 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\rho_A=\\operatorname{Tr}_{\\bar A}(|\\psi\\rangle\\langle\\psi|)$ for its reduced density matrix.",
+      "id": "partial-trace",
+      "lean_fragment": "Matrix.of fun x y => ∑ z : SerranoPurityMin.Outside A → Fin 2,\n    ψ (SerranoPurityMin.join A x z) * star (ψ (SerranoPurityMin.join A y z))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\widetilde{\\rho}_A=\\sigma_y^{\\otimes k}\\,\\overline{\\rho_A}\\,\\sigma_y^{\\otimes k}",
+      "id": "time-reversal",
+      "lean_fragment": "SerranoPurityMin.sigmaYTensor A * ρ.map star * SerranoPurityMin.sigmaYTensor A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_{\\rho_A}=\\operatorname{Tr}(\\rho_A\\widetilde{\\rho}_A).",
+      "id": "objective",
+      "lean_fragment": "(Matrix.trace (ρ * ρ) + Matrix.trace (ρ * SerranoPurityMin.timeReversed A ρ)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "=\\begin{cases}\n2^{k-N} & \\text{if }2k>N,\\\\\n2^{1-k} & \\text{if }2k\\le N.",
+      "id": "piecewise-value",
+      "lean_fragment": "if N < 2 * k then (2 : ℝ) ^ k / 2 ^ N else 2 / 2 ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the stated value must bound the sum from below for every pure state",
+      "id": "universal-lower-bound",
+      "lean_fragment": "SerranoPurityMin.conjecturedMin N A.card ≤ SerranoPurityMin.purityPlusOverlap A ψ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "some pure state must attain it.",
+      "id": "attainment",
+      "lean_fragment": "∃ ψ : (Fin N → Fin 2) → ℂ, ∑ w, ‖ψ w‖ ^ 2 = 1 ∧\n      SerranoPurityMin.purityPlusOverlap A ψ = SerranoPurityMin.conjecturedMin N A.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3396e48cc9d8ca6df522069de0d8a472a74c13fb",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses Eq. (85) for each nonempty bipartition as a universal lower bound and a unit-vector witness attaining exactly the same branch value. The proposed proof uses the fixed TrureTuring declaration after matching the matrix definitions.",
+      "credit": "Eduardo Serrano-Ensástiga, Olivier Giraud and John Martin posed Conjecture 2 in arXiv:2507.12680v2 and established Eq. (84) for one retained qubit. TrureTuring supplies the full proof in PurityTimeReversalOverlapMinimum.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The sum of reduced purity and time-reversal overlap constrains the sector lengths of multiqubit pure states. Its exact minimum matches the Proposition 1 lower bound for 2k > N and is twice that bound for 2k ≤ N.",
+      "statement": "For every bipartition $A\\mid\\bar A$ of an $N$-qubit system with $1\\le k=|A|<N$, let $|\\psi\\rangle\\in(\\mathbb C^2)^{\\otimes N}$ be a unit vector. Write $\\rho_A=\\operatorname{Tr}_{\\bar A}(|\\psi\\rangle\\langle\\psi|)$ for its reduced density matrix. Let $\\sigma_y$ be the Pauli $Y$ matrix, let $\\overline{\\rho_A}$ denote entrywise complex conjugation in the computational basis, and define\n$$\n\\widetilde{\\rho}_A=\\sigma_y^{\\otimes k}\\,\\overline{\\rho_A}\\,\\sigma_y^{\\otimes k},\n\\qquad\nR_{\\rho_A}=\\operatorname{Tr}(\\rho_A\\widetilde{\\rho}_A).\n$$\n\nProve that for each such bipartition, the minimum over all unit vectors is\n$$\n\\min_{\\|\\psi\\|=1}\\bigl(\\operatorname{Tr}(\\rho_A^2)+R_{\\rho_A}\\bigr)\n=\\begin{cases}\n2^{k-N} & \\text{if }2k>N,\\\\\n2^{1-k} & \\text{if }2k\\le N.\n\\end{cases}\n$$\n\nThus the stated value must bound the sum from below for every pure state, and some pure state must attain it.",
+      "title": "Serrano-Ensástiga–Giraud–Martin Conjecture 2 on the minimum of purity plus time-reversal overlap"
+    },
+    "zh": {
+      "contribution": "冻结目标对每个两侧非空的二划分分别断言统一下界和取到同一分支值的单位向量。拟提交的解答对齐矩阵定义后引用固定提交中的 TrureTuring 定理。",
+      "credit": "Eduardo Serrano-Ensástiga、Olivier Giraud 和 John Martin 在 arXiv:2507.12680v2 提出猜想 2，并在式 (84) 给出保留一个量子比特时的恒等式。完整证明见 TrureTuring 提交 60e05b8f00446405fcf3d4251896a4c004852ef7 的 PurityTimeReversalOverlapMinimum.result。",
+      "motivation": "约化态的纯度与时间反演重叠之和约束多量子比特纯态的扇区长度。当 2k > N 时，精确最小值达到命题 1 的下界。当 2k ≤ N 时，精确最小值是该下界的两倍。",
+      "statement": "对任意由 $N$ 个量子比特组成的系统，取满足 $1\\le k=|A|<N$ 的二划分 $A\\mid\\bar A$。令 $|\\psi\\rangle\\in(\\mathbb C^2)^{\\otimes N}$ 为单位向量，其约化密度矩阵记为 $\\rho_A=\\operatorname{Tr}_{\\bar A}(|\\psi\\rangle\\langle\\psi|)$。用 $\\sigma_y$ 表示泡利 $Y$ 矩阵，用 $\\overline{\\rho_A}$ 表示在计算基下逐项取复共轭，并定义\n$$\n\\widetilde{\\rho}_A=\\sigma_y^{\\otimes k}\\,\\overline{\\rho_A}\\,\\sigma_y^{\\otimes k},\n\\qquad\nR_{\\rho_A}=\\operatorname{Tr}(\\rho_A\\widetilde{\\rho}_A).\n$$\n\n证明对每一个这样的二划分，在所有单位向量上取到的最小值为\n$$\n\\min_{\\|\\psi\\|=1}\\bigl(\\operatorname{Tr}(\\rho_A^2)+R_{\\rho_A}\\bigr)\n=\\begin{cases}\n2^{k-N} & 2k>N,\\\\\n2^{1-k} & 2k\\le N.\n\\end{cases}\n$$\n\n也就是说，右侧的值是每个纯态对应的和的下界，且存在纯态取到该值。",
+      "title": "Serrano-Ensástiga、Giraud 与 Martin 关于纯度与时间反演重叠之和最小值的猜想 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-025517-19A7-SerranoPurityTimeReversalMinimum",
+  "review_scope": {
+    "boundary_cases": "The balanced cut uses the 2k ≤ N branch. The singleton cut yields one as in Eq. (84), and the N minus one cut is included.",
+    "correspondence": {
+      "conclusion": "Every normalized state obeys the branch lower bound and for each cut some normalized state attains it.",
+      "correspondence": "The source branches are encoded as real quotients of powers of two, and the traces defining the objective are real for these Hermitian matrices.",
+      "definitions": "Section II.A, p. 2 provides the partial trace and Eqs. (9)–(10) give time reversal and overlap. Target.lean implements them in the computational basis.",
+      "hypotheses": "The retained and complementary qubit sets are nonempty. The amplitude function is complex and its squared norm is one.",
+      "reviewer": "site-review-NRZsoPnR7VNyPAPuzsW_S5Vp728Rvlw0c1hv8X8ZiG4",
+      "scope": "The source is the fixed January 2026 preprint and the target is its Conjecture 2. The original one-qubit identity and the later full Lean theorem receive separate credit.",
+      "source_statement": "arXiv:2507.12680v2, § V.E, p. 12, Conjecture 2 and Eq. (85) give the minimum for a fixed cut over all global pure states."
+    },
+    "dependencies": "The frozen target imports Mathlib. The proposed Solution.lean cites the TrureTuring module at its full fixed commit to discharge both conjuncts.",
+    "domains": "N is natural, A is a finite subset of Fin N, and the computational basis configurations are functions from the label set to Fin 2.",
+    "nonvacuity": "For N at least two a singleton cut is admissible, and every cut has a normalized full-system computational basis state.",
+    "preparer": "site-publication-3396e48cc9d8ca6df522069de0d8a472a74c13fb",
+    "reviewer": "site-review-NRZsoPnR7VNyPAPuzsW_S5Vp728Rvlw0c1hv8X8ZiG4",
+    "source_sha256": "d587df5e3392c4c3effc885d688fbb1b592407cffdab721d273ce961bc35c105",
+    "target_digest": "ec13a9702e6326b377c43ac13cd60eb07639c10cd72df2bc6556ee2beb6b1e80"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eduardo Serrano-Ensástiga",
+      "Olivier Giraud",
+      "John Martin"
+    ],
+    "locator": "§ V.E, “The overlap”, p. 12, Conjecture 2 and Eq. (85). The preceding paragraph discusses numerical evidence, and Eq. (84) gives the case of one qubit in A.",
+    "path": "README.md",
+    "prior_credit": "Serrano-Ensástiga, Giraud and Martin give a general lower bound in Proposition 1 and prove the case of one qubit in A in Eq. (84). TrureTuring proves the full lower bound and attainment in D5.S3.Quantum.Entanglement.PurityTimeReversalOverlapMinimum.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "3396e48cc9d8ca6df522069de0d8a472a74c13fb",
+    "sha256": "d587df5e3392c4c3effc885d688fbb1b592407cffdab721d273ce961bc35c105"
+  },
+  "source_digest": "d587df5e3392c4c3effc885d688fbb1b592407cffdab721d273ce961bc35c105",
+  "sources": {
+    "README.md": {
+      "sha256": "d587df5e3392c4c3effc885d688fbb1b592407cffdab721d273ce961bc35c105"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\n-- Adapted from TrureTuring's PurityTimeReversalOverlapMinimum module at\n-- 60e05b8f00446405fcf3d4251896a4c004852ef7.\n\n/-- The qubits in the complementary subsystem. -/\nabbrev SerranoPurityMin.Outside {N : ℕ} (A : Finset (Fin N)) : Type :=\n  {i : Fin N // i ∉ A}\n\n/-- Combine subsystem configurations into a configuration of all qubits. -/\ndef SerranoPurityMin.join {N : ℕ} (A : Finset (Fin N))\n    (x : A → Fin 2) (z : SerranoPurityMin.Outside A → Fin 2) : Fin N → Fin 2 :=\n  (Equiv.piEquivPiSubtypeProd (· ∈ A) (fun _ => Fin 2)).symm (x, z)\n\n/-- The partial trace of the pure state over the complementary qubits. -/\nnoncomputable def SerranoPurityMin.reducedState {N : ℕ} (A : Finset (Fin N))\n    (ψ : (Fin N → Fin 2) → ℂ) : Matrix (A → Fin 2) (A → Fin 2) ℂ :=\n  Matrix.of fun x y => ∑ z : SerranoPurityMin.Outside A → Fin 2,\n    ψ (SerranoPurityMin.join A x z) * star (ψ (SerranoPurityMin.join A y z))\n\n/-- The Pauli Y matrix in the computational basis. -/\ndef SerranoPurityMin.pauliY : Matrix (Fin 2) (Fin 2) ℂ :=\n  !![0, -Complex.I; Complex.I, 0]\n\n/-- The tensor product of Pauli Y on the qubits of A. -/\ndef SerranoPurityMin.sigmaYTensor {N : ℕ} (A : Finset (Fin N)) :\n    Matrix (A → Fin 2) (A → Fin 2) ℂ :=\n  Matrix.of fun x y => ∏ i, SerranoPurityMin.pauliY (x i) (y i)\n\n/-- Time reversal of a reduced density matrix. -/\nnoncomputable def SerranoPurityMin.timeReversed {N : ℕ} (A : Finset (Fin N))\n    (ρ : Matrix (A → Fin 2) (A → Fin 2) ℂ) : Matrix (A → Fin 2) (A → Fin 2) ℂ :=\n  SerranoPurityMin.sigmaYTensor A * ρ.map star * SerranoPurityMin.sigmaYTensor A\n\n/-- Purity plus overlap with the time-reversed reduced state. -/\nnoncomputable def SerranoPurityMin.purityPlusOverlap {N : ℕ} (A : Finset (Fin N))\n    (ψ : (Fin N → Fin 2) → ℂ) : ℝ :=\n  let ρ := SerranoPurityMin.reducedState A ψ\n  (Matrix.trace (ρ * ρ) + Matrix.trace (ρ * SerranoPurityMin.timeReversed A ρ)).re\n\n/-- The two branches in Eq. (85), written using natural exponents. -/\nnoncomputable def SerranoPurityMin.conjecturedMin (N k : ℕ) : ℝ :=\n  if N < 2 * k then (2 : ℝ) ^ k / 2 ^ N else 2 / 2 ^ k\n\n/-- Conjecture 2 of arXiv:2507.12680v2, including attainment of the lower bound. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (A : Finset (Fin N)), 1 ≤ A.card → A.card < N →\n    (∀ ψ : (Fin N → Fin 2) → ℂ, ∑ w, ‖ψ w‖ ^ 2 = 1 →\n      SerranoPurityMin.conjecturedMin N A.card ≤ SerranoPurityMin.purityPlusOverlap A ψ) ∧\n    ∃ ψ : (Fin N → Fin 2) → ℂ, ∑ w, ‖ψ w‖ ^ 2 = 1 ∧\n      SerranoPurityMin.purityPlusOverlap A ψ = SerranoPurityMin.conjecturedMin N A.card\n",
+    "state": "preparing",
+    "target_digest": "ec13a9702e6326b377c43ac13cd60eb07639c10cd72df2bc6556ee2beb6b1e80"
+  },
+  "target_id": "proposition"
+}

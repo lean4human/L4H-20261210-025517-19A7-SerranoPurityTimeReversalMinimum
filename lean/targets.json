@@ -24,6 +24,30 @@
           "value": "这一精确最小值细化了论文用于约束多量子比特纯态扇区长度的下界。其值取决于所取约化密度矩阵对应的子系统大小。"
         }
       },
+      "review": {
+        "boundary_cases": "The balanced cut uses the 2k ≤ N branch. The singleton cut yields one as in Eq. (84), and the N minus one cut is included.",
+        "correspondence": {
+          "conclusion": "Every normalized state obeys the branch lower bound and for each cut some normalized state attains it.",
+          "correspondence": "The source branches are encoded as real quotients of powers of two, and the traces defining the objective are real for these Hermitian matrices.",
+          "definitions": "Section II.A, p. 2 provides the partial trace and Eqs. (9)–(10) give time reversal and overlap. Target.lean implements them in the computational basis.",
+          "hypotheses": "The retained and complementary qubit sets are nonempty. The amplitude function is complex and its squared norm is one.",
+          "reviewer": "site-review-NRZsoPnR7VNyPAPuzsW_S5Vp728Rvlw0c1hv8X8ZiG4",
+          "scope": "The source is the fixed January 2026 preprint and the target is its Conjecture 2. The original one-qubit identity and the later full Lean theorem receive separate credit.",
+          "source_statement": "arXiv:2507.12680v2, § V.E, p. 12, Conjecture 2 and Eq. (85) give the minimum for a fixed cut over all global pure states."
+        },
+        "dependencies": "The frozen target imports Mathlib. The proposed Solution.lean cites the TrureTuring module at its full fixed commit to discharge both conjuncts.",
+        "domains": "N is natural, A is a finite subset of Fin N, and the computational basis configurations are functions from the label set to Fin 2.",
+        "evidence": {
+          "audit_sha256": "0e515f4abcb16aaed1b3a25268ef5868acfd06e7bf50f49780b0da7b446d4dee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cd60c23ed40b7993f7bcc202a9ab7161c7dd7a5e78a736431d40f5c28de1e082"
+        },
+        "nonvacuity": "For N at least two a singleton cut is admissible, and every cut has a normalized full-system computational basis state.",
+        "preparer": "site-publication-3396e48cc9d8ca6df522069de0d8a472a74c13fb",
+        "reviewer": "site-review-NRZsoPnR7VNyPAPuzsW_S5Vp728Rvlw0c1hv8X8ZiG4",
+        "source_sha256": "d587df5e3392c4c3effc885d688fbb1b592407cffdab721d273ce961bc35c105",
+        "target_digest": "ec13a9702e6326b377c43ac13cd60eb07639c10cd72df2bc6556ee2beb6b1e80"
+      },
       "source": {
         "authors": [
           "Eduardo Serrano-Ensástiga",
@@ -36,7 +60,7 @@
         "revision": "3396e48cc9d8ca6df522069de0d8a472a74c13fb",
         "sha256": "d587df5e3392c4c3effc885d688fbb1b592407cffdab721d273ce961bc35c105"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ec13a9702e6326b377c43ac13cd60eb07639c10cd72df2bc6556ee2beb6b1e80"
     }
   }
